@@ -16,8 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import assert from 'node:assert/strict'
-import { describe, test } from 'node:test'
+import { describe, expect, test } from 'vitest'
 
 import { buildApiKeysCsv } from '../api-key-export.ts'
 
@@ -59,8 +58,7 @@ describe('API key CSV export', () => {
       (timestamp) => `time:${timestamp}`
     )
 
-    assert.equal(
-      csv,
+    expect(csv).toBe(
       '\uFEFFName,Key,Used,Total consumption,Created\r\n"Primary, key",sk-real-key,quota:1,quota:3,time:1710000000\r\n'
     )
   })

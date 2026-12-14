@@ -16,14 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import assert from 'node:assert/strict'
-import { describe, test } from 'node:test'
+import { describe, expect, test } from 'vitest'
 
 import { COMMON_LOG_PRIMARY_FILTER_ORDER } from '../common-log-filter-layout.ts'
 
 describe('common usage log filter layout', () => {
   test('keeps the token selector directly after the date range', () => {
-    assert.deepEqual(COMMON_LOG_PRIMARY_FILTER_ORDER.slice(0, 2), [
+    expect(COMMON_LOG_PRIMARY_FILTER_ORDER.slice(0, 2)).toEqual([
       'dateRange',
       'token',
     ])

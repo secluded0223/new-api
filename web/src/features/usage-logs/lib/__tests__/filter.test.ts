@@ -16,8 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import assert from 'node:assert/strict'
-import { describe, test } from 'node:test'
+import { describe, expect, test } from 'vitest'
 
 import { buildTokenFilterOptions } from '../token-filter-options.ts'
 
@@ -28,7 +27,7 @@ describe('usage log token filter options', () => {
       true
     )
 
-    assert.deepEqual(options, [
+    expect(options).toEqual([
       { value: 'alpha', label: 'alpha' },
       { value: 'beta', label: 'beta' },
     ])
@@ -37,6 +36,6 @@ describe('usage log token filter options', () => {
   test('masks token names when sensitive values are hidden', () => {
     const options = buildTokenFilterOptions(['production'], false)
 
-    assert.deepEqual(options, [{ value: 'production', label: '••••' }])
+    expect(options).toEqual([{ value: 'production', label: '••••' }])
   })
 })

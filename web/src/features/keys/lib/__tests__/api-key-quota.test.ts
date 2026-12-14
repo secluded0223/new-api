@@ -16,8 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import assert from 'node:assert/strict'
-import { describe, test } from 'node:test'
+import { describe, expect, test } from 'vitest'
 
 import { getApiKeyQuotaSummary } from '../api-key-quota.ts'
 
@@ -30,7 +29,7 @@ describe('API key quota summary', () => {
       used_quota: 51.5,
     })
 
-    assert.deepEqual(summary, {
+    expect(summary).toEqual({
       isUnlimited: false,
       total: 1000,
       used: 51.5,
@@ -47,7 +46,7 @@ describe('API key quota summary', () => {
       used_quota: 51.5,
     })
 
-    assert.deepEqual(summary, {
+    expect(summary).toEqual({
       isUnlimited: true,
       total: null,
       used: 51.5,

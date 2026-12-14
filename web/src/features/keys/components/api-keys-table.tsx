@@ -221,7 +221,7 @@ function ApiKeysMobileList({
 
 export function ApiKeysTable() {
   const { t } = useTranslation()
-  const { refreshTrigger } = useApiKeys()
+  const { refreshTrigger, setSelectedApiKeyIds } = useApiKeys()
   const [now, setNow] = useState(() => Date.now())
   const columns = useApiKeysColumns(now)
 
@@ -326,6 +326,18 @@ export function ApiKeysTable() {
   })
 
   const columnVisibility = table.getState().columnVisibility
+  // Mirror the table selection into the shared store so toolbar actions such as
+  // CSV export can see which keys are checked. Depend on a stable fingerprint
+  // instead of the table instance, which is rebuilt whenever options change.
+  const selectedIdsKey = table
+    .getSelectedRowModel()
+    .rows.map((row) => (row.original as ApiKey).id)
+    .join(',')
+  useEffect(() => {
+    setSelectedApiKeyIds(
+      selectedIdsKey === '' ? [] : selectedIdsKey.split(',').map(Number)
+    )
+  }, [selectedIdsKey, setSelectedApiKeyIds])
   useEffect(() => {
     // Restore the dates hidden by the previous default when adopting the combined time column.
     if (

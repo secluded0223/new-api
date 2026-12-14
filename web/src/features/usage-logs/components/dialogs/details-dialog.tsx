@@ -179,6 +179,16 @@ function quotaSaturationKindLabel(
   return t('Invalid (NaN)')
 }
 
+// The dialog widens once request content or tiered billing needs more room.
+function getDetailsDialogWidthClass(
+  showRequestContent: boolean,
+  isTieredBilling: boolean
+): string {
+  if (showRequestContent) return 'sm:max-w-3xl'
+  if (isTieredBilling) return 'sm:max-w-4xl lg:max-w-5xl'
+  return 'sm:max-w-lg'
+}
+
 function BillingBreakdown(props: {
   log: UsageLog
   other: LogOtherData
@@ -587,11 +597,10 @@ export function DetailsDialog(props: DetailsDialogProps) {
     : undefined
   const showRequestContent =
     canViewRequestContent && (!!requestBody || !!requestBodyOmittedReason)
-  const dialogWidthClass = showRequestContent
-    ? 'sm:max-w-3xl'
-    : isTieredBilling
-      ? 'sm:max-w-4xl lg:max-w-5xl'
-      : 'sm:max-w-lg'
+  const dialogWidthClass = getDetailsDialogWidthClass(
+    showRequestContent,
+    isTieredBilling
+  )
   const topupAuditFields =
     isTopup && props.isAdmin && adminInfo
       ? ([

@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { describe, test } from 'node:test'
+import { describe, expect, test } from 'vitest'
 
 import {
   DEFAULT_CREATIVE_WORKSPACE_URL,
@@ -13,8 +12,8 @@ describe('创作工作台目标地址', () => {
       'http://127.0.0.1:5182',
       'https://example.com/studio?view=images',
     ]) {
-      assert.equal(isCreativeWorkspaceURL(value), true)
-      assert.equal(getCreativeWorkspaceURL(value), value)
+      expect(isCreativeWorkspaceURL(value)).toBe(true)
+      expect(getCreativeWorkspaceURL(value)).toBe(value)
     }
   })
 
@@ -29,16 +28,13 @@ describe('创作工作台目标地址', () => {
       'https://example.com\\@evil.test',
       'https://example.com\n',
     ]) {
-      assert.equal(isCreativeWorkspaceURL(value), false, value)
+      expect(isCreativeWorkspaceURL(value), value).toBe(false)
     }
   })
 
   test('缺失或无效的状态地址回退至共享默认站点', () => {
     for (const value of [undefined, null, '', 'javascript:alert(1)']) {
-      assert.equal(
-        getCreativeWorkspaceURL(value),
-        DEFAULT_CREATIVE_WORKSPACE_URL
-      )
+      expect(getCreativeWorkspaceURL(value)).toBe(DEFAULT_CREATIVE_WORKSPACE_URL)
     }
   })
 })

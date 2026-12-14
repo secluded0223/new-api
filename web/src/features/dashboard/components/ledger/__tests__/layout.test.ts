@@ -16,14 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from 'vitest'
 
-import { ledgerListGridColumns } from "../layout.ts";
+import { ledgerListGridColumns } from '../layout.ts'
 
-test("keeps trend and expense rows on one shared four-column grid", () => {
-  assert.equal(
-    ledgerListGridColumns,
-    "grid-cols-[5rem_repeat(3,minmax(0,1fr))]",
-  );
-});
+test('keeps trend and expense rows on one shared four-column grid', () => {
+  expect(ledgerListGridColumns).toBe(
+    'grid-cols-[5rem_repeat(3,minmax(0,1fr))]'
+  )
+})
