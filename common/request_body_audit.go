@@ -46,17 +46,35 @@ var requestBodyAuditUserRequestMarkers = []string{
 	"## My request:",
 }
 
+// RequestBodyAuditFields returns the sanitized request-body audit fields. They
+// carry raw prompts, so callers must store them in a root-only scope.
+func RequestBodyAuditFields(c *gin.Context) map[string]interface{} {
+	if !RequestBodyLogEnabled || c == nil {
+		return nil
+	}
+	fields := make(map[string]interface{})
+	attachRequestBodyAuditFields(c, fields)
+	if len(fields) == 0 {
+		return nil
+	}
+	return fields
+}
+
+// AttachRequestBodyAudit writes the audit fields into a legacy map, keeping the
+// historical other.admin_info layout.
 func AttachRequestBodyAudit(c *gin.Context, other map[string]interface{}) {
 	if !RequestBodyLogEnabled || c == nil || other == nil {
 		return
 	}
+	attachRequestBodyAuditFields(c, requestBodyAuditAdminInfo(other))
+}
 
+func attachRequestBodyAuditFields(c *gin.Context, adminInfo map[string]interface{}) {
 	requestBody, bodySize, found := cachedRequestBody(c)
 	if !found || bodySize == 0 {
 		return
 	}
 
-	adminInfo := requestBodyAuditAdminInfo(other)
 	if bodySize > RequestBodyAuditMaxSourceBytes {
 		adminInfo["request_body_omitted_reason"] = "too_large"
 		return

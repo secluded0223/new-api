@@ -43,6 +43,8 @@ describe('API key CSV export', () => {
           model_limits_enabled: false,
           model_limits: '',
           allow_ips: '',
+          auto_groups: [],
+          allow_user_quota_query: false,
         },
       ],
       { 7: 'sk-real-key' },
