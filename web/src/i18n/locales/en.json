@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "Creative workspace",
+    "Creative workspace URL": "Creative workspace URL",
+    "Open the creative workspace in a new tab.": "Open the creative workspace in a new tab.",
+    "Shared destination for the header and sidebar creative workspace links.": "Shared destination for the header and sidebar creative workspace links.",
+    "Enter an HTTP or HTTPS URL without a username or password.": "Enter an HTTP or HTTPS URL without a username or password.",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

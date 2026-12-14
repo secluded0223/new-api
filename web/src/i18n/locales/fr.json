@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "Atelier créatif",
+    "Creative workspace URL": "URL de l’atelier créatif",
+    "Open the creative workspace in a new tab.": "Ouvrir l’atelier créatif dans un nouvel onglet.",
+    "Shared destination for the header and sidebar creative workspace links.": "Destination commune des liens vers l’atelier créatif dans l’en-tête et la barre latérale.",
+    "Enter an HTTP or HTTPS URL without a username or password.": "Saisissez une URL HTTP ou HTTPS sans nom d’utilisateur ni mot de passe.",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

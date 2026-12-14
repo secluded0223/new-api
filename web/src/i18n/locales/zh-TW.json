@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "創作工作台",
+    "Creative workspace URL": "創作工作台網址",
+    "Open the creative workspace in a new tab.": "在新分頁開啟創作工作台。",
+    "Shared destination for the header and sidebar creative workspace links.": "頂部導覽和側欄的創作工作台入口共用此目標網址。",
+    "Enter an HTTP or HTTPS URL without a username or password.": "請輸入不含使用者名稱和密碼的 HTTP 或 HTTPS 網址。",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

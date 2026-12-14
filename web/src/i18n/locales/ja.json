@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "創作ワークスペース",
+    "Creative workspace URL": "創作ワークスペースのURL",
+    "Open the creative workspace in a new tab.": "創作ワークスペースを新しいタブで開きます。",
+    "Shared destination for the header and sidebar creative workspace links.": "ヘッダーとサイドバーの創作ワークスペースリンクで共通の移動先です。",
+    "Enter an HTTP or HTTPS URL without a username or password.": "ユーザー名とパスワードを含まないHTTPまたはHTTPSのURLを入力してください。",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

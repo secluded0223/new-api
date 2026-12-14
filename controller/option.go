@@ -3,6 +3,7 @@ package controller
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -153,6 +154,14 @@ func UpdateOption(c *gin.Context) {
 		}
 	}
 	switch option.Key {
+	case "CreativeWorkspaceURL":
+		value := strings.TrimSpace(option.Value.(string))
+		parsed, parseErr := url.Parse(value)
+		if parseErr != nil || parsed.Hostname() == "" || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.User != nil || strings.ContainsAny(value, "\\\r\n\t") {
+			common.ApiErrorMsg(c, "创作工作台地址必须是无用户名和密码的有效 HTTP 或 HTTPS 地址")
+			return
+		}
+		option.Value = value
 	case "GitHubOAuthEnabled":
 		if option.Value == "true" && common.GitHubClientId == "" {
 			c.JSON(http.StatusOK, gin.H{

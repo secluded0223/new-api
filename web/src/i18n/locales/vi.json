@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "Không gian sáng tạo",
+    "Creative workspace URL": "URL không gian sáng tạo",
+    "Open the creative workspace in a new tab.": "Mở không gian sáng tạo trong tab mới.",
+    "Shared destination for the header and sidebar creative workspace links.": "Địa chỉ dùng chung cho liên kết không gian sáng tạo ở đầu trang và thanh bên.",
+    "Enter an HTTP or HTTPS URL without a username or password.": "Nhập URL HTTP hoặc HTTPS không chứa tên người dùng hoặc mật khẩu.",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

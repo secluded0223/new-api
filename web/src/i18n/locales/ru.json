@@ -1,5 +1,10 @@
 {
   "translation": {
+    "Creative workspace": "Творческая мастерская",
+    "Creative workspace URL": "URL творческой мастерской",
+    "Open the creative workspace in a new tab.": "Открыть творческую мастерскую в новой вкладке.",
+    "Shared destination for the header and sidebar creative workspace links.": "Общий адрес творческой мастерской для ссылок в верхнем и боковом меню.",
+    "Enter an HTTP or HTTPS URL without a username or password.": "Введите URL HTTP или HTTPS без имени пользователя и пароля.",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

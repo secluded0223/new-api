@@ -98,6 +98,10 @@ export function SidebarModulesSection({
       },
     },
     console: {
+      creativeWorkspace: {
+        title: t('Creative workspace'),
+        description: t('Open the creative workspace in a new tab.'),
+      },
       detail: {
         title: t('Dashboard'),
         description: t('Aggregated usage metrics and trend charts.'),

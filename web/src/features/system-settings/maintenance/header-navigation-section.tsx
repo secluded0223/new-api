@@ -30,7 +30,12 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
+import {
+  DEFAULT_CREATIVE_WORKSPACE_URL,
+  isCreativeWorkspaceURL,
+} from '@/lib/creative-workspace'
 
 import {
   SettingsControlChildren,
@@ -51,6 +56,14 @@ import {
 const headerNavSchema = z.object({
   home: z.boolean(),
   console: z.boolean(),
+  creativeWorkspace: z.boolean(),
+  creativeWorkspaceURL: z
+    .string()
+    .trim()
+    .refine(
+      isCreativeWorkspaceURL,
+      'Enter an HTTP or HTTPS URL without a username or password.'
+    ),
   pricingEnabled: z.boolean(),
   pricingRequireAuth: z.boolean(),
   rankingsEnabled: z.boolean(),
@@ -64,9 +77,15 @@ type HeaderNavFormValues = z.infer<typeof headerNavSchema>
 type HeaderNavigationSectionProps = {
   config: HeaderNavModulesConfig
   initialSerialized: string
+  creativeWorkspaceURL: string
 }
 
-const toFormValues = (config: HeaderNavModulesConfig): HeaderNavFormValues => ({
+const toFormValues = (
+  config: HeaderNavModulesConfig,
+  creativeWorkspaceURL: string
+): HeaderNavFormValues => ({
+  creativeWorkspace: config.creativeWorkspace ?? true,
+  creativeWorkspaceURL,
   home:
     config.home === undefined ? HEADER_NAV_DEFAULT.home : Boolean(config.home),
   console:
@@ -100,10 +119,14 @@ const toFormValues = (config: HeaderNavModulesConfig): HeaderNavFormValues => ({
 export function HeaderNavigationSection({
   config,
   initialSerialized,
+  creativeWorkspaceURL,
 }: HeaderNavigationSectionProps) {
   const { t } = useTranslation()
   const updateOption = useUpdateOption()
-  const formDefaults = useMemo(() => toFormValues(config), [config])
+  const formDefaults = useMemo(
+    () => toFormValues(config, creativeWorkspaceURL),
+    [config, creativeWorkspaceURL]
+  )
 
   const form = useForm<HeaderNavFormValues>({
     resolver: zodResolver(headerNavSchema),
@@ -119,6 +142,7 @@ export function HeaderNavigationSection({
       ...config,
       home: values.home,
       console: values.console,
+      creativeWorkspace: values.creativeWorkspace,
       docs: values.docs,
       about: values.about,
       pricing: {
@@ -134,22 +158,27 @@ export function HeaderNavigationSection({
     }
 
     const serialized = serializeHeaderNavModules(payload)
-    if (serialized === initialSerialized) {
-      return
+    if (values.creativeWorkspaceURL !== creativeWorkspaceURL) {
+      const result = await updateOption.mutateAsync({
+        key: 'CreativeWorkspaceURL',
+        value: values.creativeWorkspaceURL,
+      })
+      if (!result.success) return
     }
-
-    await updateOption.mutateAsync({
-      key: 'HeaderNavModules',
-      value: serialized,
-    })
+    if (serialized !== initialSerialized) {
+      await updateOption.mutateAsync({
+        key: 'HeaderNavModules',
+        value: serialized,
+      })
+    }
   }
 
   const resetToDefault = () => {
-    form.reset(toFormValues(HEADER_NAV_DEFAULT))
+    form.reset(toFormValues(HEADER_NAV_DEFAULT, DEFAULT_CREATIVE_WORKSPACE_URL))
   }
 
   const simpleModules: Array<{
-    key: keyof HeaderNavFormValues
+    key: Exclude<keyof HeaderNavFormValues, 'creativeWorkspaceURL'>
     title: string
     description: string
   }> = [
@@ -164,6 +193,11 @@ export function HeaderNavigationSection({
       description: t('User dashboard and quota controls.'),
     },
     {
+      key: 'creativeWorkspace',
+      title: t('Creative workspace'),
+      description: t('Open the creative workspace in a new tab.'),
+    },
+    {
       key: 'docs',
       title: t('Docs'),
       description: t('Documentation or external knowledge base.'),
@@ -176,8 +210,8 @@ export function HeaderNavigationSection({
   ]
 
   const accessModules: Array<{
-    enabledKey: keyof HeaderNavFormValues
-    requireAuthKey: keyof HeaderNavFormValues
+    enabledKey: Exclude<keyof HeaderNavFormValues, 'creativeWorkspaceURL'>
+    requireAuthKey: Exclude<keyof HeaderNavFormValues, 'creativeWorkspaceURL'>
     requireAuthDependsOn: 'pricingEnabled' | 'rankingsEnabled'
     title: string
     description: string
@@ -218,6 +252,29 @@ export function HeaderNavigationSection({
             isSaving={updateOption.isPending}
             resetLabel='Reset to default'
             saveLabel='Save navigation'
+          />
+          <FormField
+            control={form.control}
+            name='creativeWorkspaceURL'
+            render={({ field }) => (
+              <div className='space-y-2'>
+                <FormLabel>{t('Creative workspace URL')}</FormLabel>
+                <FormControl>
+                  <Input {...field} type='url' />
+                </FormControl>
+                <FormDescription>
+                  {t(
+                    'Shared destination for the header and sidebar creative workspace links.'
+                  )}
+                </FormDescription>
+                <FormMessage>
+                  {form.formState.errors.creativeWorkspaceURL &&
+                    t(
+                      'Enter an HTTP or HTTPS URL without a username or password.'
+                    )}
+                </FormMessage>
+              </div>
+            )}
           />
           <div className='grid gap-4 md:grid-cols-2'>
             {simpleModules.map((module) => (

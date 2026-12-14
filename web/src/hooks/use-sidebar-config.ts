@@ -45,6 +45,7 @@ const DEFAULT_SIDEBAR_MODULES: SidebarModulesAdminConfig = {
   console: {
     enabled: true,
     detail: true,
+    creativeWorkspace: true,
     token: true,
     log: true,
     midjourney: true,
@@ -213,6 +214,20 @@ function isNavItemVisible(
 
   // Handle direct link type
   if ('url' in item && item.url) {
+    if (item.configKey) {
+      const section = adminConfig[item.configKey.section]
+      if (!section?.enabled || section[item.configKey.module] !== true) {
+        return false
+      }
+      const userSection = userConfig?.[item.configKey.section]
+      if (
+        userSection?.enabled === false ||
+        userSection?.[item.configKey.module] === false
+      ) {
+        return false
+      }
+      return true
+    }
     const configUrls = item.configUrls ?? [item.url]
     return configUrls.some((url) =>
       isModuleEnabled(url as string, adminConfig, userConfig)

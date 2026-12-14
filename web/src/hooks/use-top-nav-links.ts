@@ -20,6 +20,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
+import { getCreativeWorkspaceURL } from '@/lib/creative-workspace'
 import { parseHeaderNavModulesFromStatus } from '@/lib/nav-modules'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -70,6 +71,14 @@ export function useTopNavLinks(): TopNavLink[] {
   // Console -> /dashboard (new console path)
   if (modules?.console !== false) {
     links.push({ title: t('Console'), href: '/dashboard' })
+  }
+
+  if (modules.creativeWorkspace !== false) {
+    links.push({
+      title: t('Creative workspace'),
+      href: getCreativeWorkspaceURL(status?.CreativeWorkspaceURL),
+      external: true,
+    })
   }
 
   // Pricing

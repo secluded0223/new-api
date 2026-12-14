@@ -67,6 +67,7 @@ const SITE_SECTIONS = [
         <HeaderNavigationSection
           config={headerNavConfig}
           initialSerialized={headerNavSerialized}
+          creativeWorkspaceURL={settings.CreativeWorkspaceURL}
         />
       )
     },
