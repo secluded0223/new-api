@@ -56,6 +56,11 @@ import { ROLE } from '@/lib/roles'
 export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
   const { t } = useTranslation()
   const { status } = useStatus()
+  // The workspace is an external site, so the entry only makes sense once an
+  // address is configured; otherwise it would link visitors to 127.0.0.1.
+  const creativeWorkspaceURL = getCreativeWorkspaceURL(
+    status?.CreativeWorkspaceURL
+  )
 
   return {
     navGroups: [
@@ -89,13 +94,20 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             url: '/dashboard/models',
             icon: LayoutDashboard,
           },
-          {
-            title: t('Creative workspace'),
-            url: getCreativeWorkspaceURL(status?.CreativeWorkspaceURL),
-            external: true,
-            configKey: { section: 'console', module: 'creativeWorkspace' },
-            icon: Palette,
-          },
+          ...(creativeWorkspaceURL
+            ? [
+                {
+                  title: t('Creative workspace'),
+                  url: creativeWorkspaceURL,
+                  external: true,
+                  configKey: {
+                    section: 'console',
+                    module: 'creativeWorkspace',
+                  },
+                  icon: Palette,
+                },
+              ]
+            : []),
           {
             title: t('API Keys'),
             url: '/keys',

@@ -85,7 +85,10 @@ func InitOptionMap() {
 	common.OptionMap["SystemName"] = common.SystemName
 	common.OptionMap["Logo"] = common.Logo
 	common.OptionMap["ServerAddress"] = ""
-	common.OptionMap["CreativeWorkspaceURL"] = "http://127.0.0.1:5182"
+	// Empty means the creative workspace entry is hidden. A default pointing at
+	// a loopback address would send every visitor of a public deployment to
+	// their own machine, where nothing listens.
+	common.OptionMap["CreativeWorkspaceURL"] = ""
 	common.OptionMap["TaskPublicAddress"] = system_setting.TaskPublicAddress
 	common.OptionMap["WorkerUrl"] = system_setting.WorkerUrl
 	common.OptionMap["WorkerValidKey"] = system_setting.WorkerValidKey

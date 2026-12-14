@@ -1,5 +1,3 @@
-export const DEFAULT_CREATIVE_WORKSPACE_URL = 'http://127.0.0.1:5182'
-
 export function isCreativeWorkspaceURL(value: string): boolean {
   if (!/^https?:\/\//i.test(value) || /[\\\r\n\t]/.test(value)) return false
   try {
@@ -19,5 +17,8 @@ export function getCreativeWorkspaceURL(value: unknown): string {
   if (typeof value === 'string' && isCreativeWorkspaceURL(value.trim())) {
     return value.trim()
   }
-  return DEFAULT_CREATIVE_WORKSPACE_URL
+  // An unset or invalid target yields an empty string so navigation can omit
+  // the entry entirely. Falling back to the developer default would send every
+  // visitor of a public deployment to their own machine's 127.0.0.1.
+  return ''
 }

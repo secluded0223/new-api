@@ -32,10 +32,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
-import {
-  DEFAULT_CREATIVE_WORKSPACE_URL,
-  isCreativeWorkspaceURL,
-} from '@/lib/creative-workspace'
+import { isCreativeWorkspaceURL } from '@/lib/creative-workspace'
 
 import {
   SettingsControlChildren,
@@ -174,7 +171,7 @@ export function HeaderNavigationSection({
   }
 
   const resetToDefault = () => {
-    form.reset(toFormValues(HEADER_NAV_DEFAULT, DEFAULT_CREATIVE_WORKSPACE_URL))
+    form.reset(toFormValues(HEADER_NAV_DEFAULT, ''))
   }
 
   const simpleModules: Array<{
@@ -260,11 +257,15 @@ export function HeaderNavigationSection({
               <div className='space-y-2'>
                 <FormLabel>{t('Creative workspace URL')}</FormLabel>
                 <FormControl>
-                  <Input {...field} type='url' />
+                  <Input
+                    {...field}
+                    type='url'
+                    placeholder='https://studio.example.com'
+                  />
                 </FormControl>
                 <FormDescription>
                   {t(
-                    'Shared destination for the header and sidebar creative workspace links.'
+                    'Shared destination for the header and sidebar creative workspace links. Leave empty to hide both links.'
                   )}
                 </FormDescription>
                 <FormMessage>

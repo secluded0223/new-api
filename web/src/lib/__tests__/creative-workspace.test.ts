@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  DEFAULT_CREATIVE_WORKSPACE_URL,
   getCreativeWorkspaceURL,
   isCreativeWorkspaceURL,
 } from '../creative-workspace.ts'
@@ -32,9 +31,9 @@ describe('创作工作台目标地址', () => {
     }
   })
 
-  test('缺失或无效的状态地址回退至共享默认站点', () => {
+  test('缺失或无效的状态地址返回空串，导航据此隐藏入口', () => {
     for (const value of [undefined, null, '', 'javascript:alert(1)']) {
-      expect(getCreativeWorkspaceURL(value)).toBe(DEFAULT_CREATIVE_WORKSPACE_URL)
+      expect(getCreativeWorkspaceURL(value)).toBe('')
     }
   })
 })

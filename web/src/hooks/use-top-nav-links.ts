@@ -73,10 +73,13 @@ export function useTopNavLinks(): TopNavLink[] {
     links.push({ title: t('Console'), href: '/dashboard' })
   }
 
-  if (modules.creativeWorkspace !== false) {
+  const creativeWorkspaceURL = getCreativeWorkspaceURL(
+    status?.CreativeWorkspaceURL
+  )
+  if (modules.creativeWorkspace !== false && creativeWorkspaceURL) {
     links.push({
       title: t('Creative workspace'),
-      href: getCreativeWorkspaceURL(status?.CreativeWorkspaceURL),
+      href: creativeWorkspaceURL,
       external: true,
     })
   }

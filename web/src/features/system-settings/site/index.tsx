@@ -37,7 +37,7 @@ const defaultSiteSettings: SiteSettings = {
   'legal.user_agreement': '',
   'legal.privacy_policy': '',
   HeaderNavModules: '',
-  CreativeWorkspaceURL: 'http://127.0.0.1:5182',
+  CreativeWorkspaceURL: '',
   SidebarModulesAdmin: '',
 }
 
